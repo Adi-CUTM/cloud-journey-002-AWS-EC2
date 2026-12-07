@@ -259,6 +259,8 @@ Learned that stopping an EC2 instance does not remove all associated costs. EBS 
 | CloudWatch monitoring reviewed     | ✅ Completed   |
 | EBS storage reviewed               | ✅ Completed   |
 | AWS billing reviewed               | ✅ Completed   |
+| EC2 instance terminated            | ✅ Completed   |
+| Associated resources reviewed      | ✅ Completed   |
 | Assets collected                   | ✅ Completed   |
 | GitHub documentation               | ✅ Completed   |
 
@@ -336,6 +338,10 @@ Learned that stopping an EC2 instance does not remove all associated costs. EBS 
 
 ![EBS volume details](assets/15-ec2-ebs-volume-details.png)
 
+**16. EC2 instance terminated**
+
+![EC2 instance terminated](assets/16-ec2-instance-terminated.png)
+
 > ⚠️ Before publishing assets, blur or remove account IDs, public IP addresses you do not want exposed, and any key or credential information.
 
 ---
@@ -352,10 +358,10 @@ Learned that stopping an EC2 instance does not remove all associated costs. EBS 
 **Cost**
 
 - Reviewed AWS monitoring and billing information.
-- The EC2 instance is intentionally retained for future practice.
-- Running instances continue to incur compute charges.
-- Stopped instances still incur EBS storage charges.
-- Public IPv4 addresses may also carry charges. Check current AWS pricing.
+- The EC2 instance has been terminated, ending its instance compute runtime.
+- Associated resources were reviewed for unnecessary ongoing costs.
+- EBS volumes, snapshots, Elastic IP addresses, and other resources can incur charges independently; verify their state in the AWS console.
+- AWS Billing was reviewed after cleanup.
 
 > 💡 Public IPv4 addresses change after a stop/start unless an Elastic IP is attached.
 
@@ -414,14 +420,15 @@ It makes Apache start automatically at boot.
 
 ## 🧹 Cleanup Checklist
 
-When this project is no longer needed:
+Cleanup is complete for this project:
 
-- [ ] Terminate the EC2 instance.
-- [ ] Delete unused EBS volumes.
-- [ ] Release any unused Elastic IP addresses.
-- [ ] Delete the security group `project-002-ec2-sg`.
-- [ ] Delete the key pair and its local `.pem` file.
-- [ ] Check AWS Billing for unexpected charges.
+- [x] Terminated the EC2 instance.
+- [x] Reviewed associated resources for unnecessary ongoing costs.
+- [x] Reviewed AWS Billing.
+- [x] Preserved the website source code in this repository.
+- [x] Preserved implementation screenshots in `assets/`.
+
+The termination state is documented in [screenshot 16](assets/16-ec2-instance-terminated.png). Review the AWS console and Billing dashboard for any remaining resources or charges, since resources such as EBS snapshots can exist independently of an instance.
 
 ---
 
@@ -438,9 +445,9 @@ When this project is no longer needed:
 
 ## 🏁 Conclusion
 
-Successfully completed a hands-on AWS EC2 deployment project involving instance creation, secure remote access, Apache web server installation, custom website hosting, lifecycle management, monitoring, and cost awareness.
+Successfully completed a hands-on AWS EC2 project covering instance deployment, secure SSH access, Apache installation, custom website hosting, lifecycle operations, monitoring, and cost review. The instance was terminated after implementation, and associated resources and AWS Billing were reviewed. The website source code and implementation screenshots remain preserved in this repository.
 
-This project strengthened my practical understanding of AWS infrastructure and established a foundation for more advanced cloud engineering and cloud security projects.
+**Project Status: Completed.**
 
 ---
 
